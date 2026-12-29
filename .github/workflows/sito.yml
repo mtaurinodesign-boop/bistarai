@@ -1,0 +1,20 @@
+name: Il sito di Bistarai risponde
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/**"]
+permissions: {}
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Scarica l'archivio pubblico, senza chiavi
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY" repo
+      - name: Controlla il sito
+        run: |
+          # dopo una modifica il sito si aggiorna con qualche minuto di ritardo
+          [ "$GITHUB_EVENT_NAME" = push ] && sleep 180
+          bash repo/.github/controlla.sh repo "https://mtaurinodesign-boop.github.io/bistarai/"
