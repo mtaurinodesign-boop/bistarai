@@ -17,4 +17,4 @@ jobs:
         run: |
           # dopo una modifica il sito si aggiorna con qualche minuto di ritardo
           [ "$GITHUB_EVENT_NAME" = push ] && sleep 180
-          bash repo/.github/controlla.sh repo "https://mtaurinodesign-boop.github.io/bistarai/"
+          bash repo/.github/controlla.sh repo "https://mtaurinodesign-boop.github.io/bistarai/non-esiste/"
