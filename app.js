@@ -42,7 +42,7 @@ function zaino(){
   return'<h1>Zaino</h1><p><span class="big">'+n+' di '+S.pack.length+'</span> già dentro · peso stimato '+num(Math.round(g/100)/10)+' kg</p>'+cats.map(function(c){return'<h2>'+esc(c)+'</h2>'+S.pack.map(function(p,i){return p.cat!==c?"":'<label class="chk"><input type="checkbox" data-pack="'+i+'"'+(p.in?" checked":"")+'><span>'+esc(p.name)+'</span></label>'}).join("")}).join("")
 }
 function sos(){
-  return'<h1>Emergenza</h1><div class="card"><dl><dt>Polizia turistica (parlano inglese)</dt><dd>1144</dd><dt>Ambulanza</dt><dd>102</dd><dt>Polizia</dt><dd>100</dd><dt>Vigili del fuoco</dt><dd>101</dd></dl></div>'+
+  return'<h1>Emergenza</h1><div class="card"><dl><dt>Polizia turistica (parlano inglese)</dt><dd>1144</dd><dt>Ambulanza</dt><dd>102</dd><dt>Polizia</dt><dd>100</dd><dt>Vigili del fuoco</dt><dd>101</dd><dt>Polizia turistica, Thamel (Kathmandu)</dt><dd>+977 9851289453</dd><dt>Polizia turistica, Pokhara</dt><dd>+977 9856082761</dd></dl></div>'+
   '<div class="card"><dl>'+S.sos.map(function(r){return'<dt>'+esc(r[0])+'</dt><dd class="pre">'+(r[1]?esc(r[1]):'<span class="late">da compilare</span>')+'</dd>'}).join("")+'</dl></div><button class="wide" data-sub="sosmod">Modifica questi dati</button>';
 }
 function sosmod(){return'<h1>Dati di emergenza</h1>'+S.sos.map(function(r,i){return'<h2><label for="s'+i+'">'+esc(r[0])+'</label></h2><textarea id="s'+i+'" data-sos="'+i+'">'+esc(r[1])+'</textarea>'}).join("")}
